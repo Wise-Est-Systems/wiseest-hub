@@ -3,7 +3,7 @@ the live fetchers are exercised separately; these lock the deterministic logic."
 from __future__ import annotations
 
 from app import models
-from app.agents import content, outreach, proofgap, scout
+from app.agents import content, metrics, outreach, proofgap, scout
 from app.agents.common import score_text
 
 
@@ -86,6 +86,13 @@ def test_proofgap_seeds_base_claims_and_mines(db):
     assert any("secure" in c for c in claims)  # mined from the draft
     # All open claims default UNPROVEN.
     assert all(g.status == "UNPROVEN" for g in db.query(models.ProofGap).all())
+
+
+def test_metrics_noops_when_offline(db):
+    # conftest sets HUB_SCOUT_OFFLINE=1, so no network and no snapshot is written.
+    out = metrics.run_metrics(db)
+    assert out["stars"] is None
+    assert db.query(models.GrowthMetric).filter_by(metric="stars").count() == 0
 
 
 def test_mine_claims_ignores_plain_text():

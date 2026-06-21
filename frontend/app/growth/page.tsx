@@ -13,6 +13,7 @@ const LABELS: Record<string, string> = {
   mentions: "Mentions",
   artifacts: "Artifacts Created",
   opportunities: "Opportunities",
+  stars: "GitHub Stars",
 };
 
 export default function GrowthPage() {

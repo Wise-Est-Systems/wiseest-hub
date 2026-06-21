@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from app.agents import content, outreach, proofgap, scout
+from app.agents import content, metrics, outreach, proofgap, scout
 from app.agents.common import log_activity
 from app.db import SessionLocal
 
@@ -22,6 +22,7 @@ def run_all() -> dict[str, Any]:
         result["content"] = content.run_content(db)
         result["outreach"] = outreach.run_outreach(db)
         result["proofgap"] = proofgap.run_proofgap(db)
+        result["metrics"] = metrics.run_metrics(db)
         log_activity(db, "system", "Agent cycle complete")
         db.commit()
     finally:

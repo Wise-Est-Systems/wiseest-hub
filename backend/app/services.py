@@ -11,7 +11,7 @@ from app import models, serialize
 from app.agents.proofgap import open_gap_counts
 
 IMPACT_RANK = {"HIGH": 3, "MEDIUM": 2, "LOW": 1}
-DERIVED_METRICS = ("artifacts", "opportunities")
+DERIVED_METRICS = ("artifacts", "opportunities", "stars")
 
 
 def _count(db: Session, model, *conds) -> int:
@@ -146,4 +146,5 @@ def growth_summary(db: Session) -> dict[str, Any]:
         "mentions": _latest_metric(db, "mentions"),
         "artifacts": artifacts,
         "opportunities": opportunities,
+        "stars": _latest_metric(db, "stars"),
     }
