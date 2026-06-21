@@ -12,5 +12,11 @@ frontend/.next/
 frontend/.env.local
 npm-debug.log*
 
+# Secrets — never commit API keys / OAuth secrets
+backend/.env
+backend/.env.local
+backend/secrets.env
+*.secret
+
 # OS
 .DS_Store
