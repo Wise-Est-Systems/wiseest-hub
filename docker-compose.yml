@@ -1,0 +1,27 @@
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - hub_data:/data
+    environment:
+      # Agent cadence (minutes). Scout hits public no-auth APIs.
+      HUB_AGENT_INTERVAL_MIN: "30"
+      HUB_ENABLE_SCHEDULER: "1"
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        # The browser calls the API directly, so this is the host-reachable URL.
+        NEXT_PUBLIC_API_URL: "http://localhost:8000"
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  hub_data:

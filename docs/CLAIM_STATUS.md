@@ -1,0 +1,39 @@
+# Claim Status — Wise.Est Hub v0.1.0
+
+Every claim about this build, paired with its proof or its gap. Dated 2026-06-21.
+
+## PROVEN
+
+| Claim | Evidence |
+|-------|----------|
+| Backend API runs and serves the homepage payload | `GET /api/health` -> `{"status":"ok"}`; `GET /api/home` returns all six sections. |
+| The test suite passes | `python -m pytest -q` -> **17 passed**. |
+| Scout pulls real conversations from live public APIs | Live run created **76 real opportunities** from Hacker News, GitHub, and Reddit in one cycle. Sample: HackerNews "Leanstral: Open-source agent for trustworthy coding" (score 58). |
+| Proof Gap seeds the build's load-bearing claims | `POST /api/agents/run` -> `proof_gaps_created: 4`. |
+| Do-Next prioritizes correctly | With a severity-5 unproven claim present, `do_next` returned "Validate claim: Desktop verification works end-to-end". |
+| Frontend builds and type-checks | `npm run build` -> 6 routes compiled, static, no type errors, Next.js 15.5.19. |
+| Approval workflow is real | Tests cover create -> edit (stays pending) -> approve (leaves queue) and reject. Nothing auto-publishes or auto-sends. |
+| Content/Outreach respect thresholds | In the live run, 0 posts and 0 outreach were created because no opportunity cleared score >= 70 and no claim was PROVEN. Deterministic, not faked. |
+| The board works in a real browser | Operator-witnessed on 2026-06-21: ran the board against the live backend (78 real opportunities loaded), confirmed the clicks work. |
+
+## PARTIALLY PROVEN
+
+| Claim | What is proven | What is not |
+|-------|----------------|-------------|
+| "Growth tracking is real" | Derived metrics (artifacts, opportunities) are counted from real rows. | Manual metrics (users, followers, downloads, mentions) are 0 until the operator enters real numbers — there is no connected external source. |
+
+## UNPROVEN / NOT BUILT
+
+| Claim | Status |
+|-------|--------|
+| X / Twitter scouting | Not built. Requires a paid X API credential. Excluded by design rather than faked. |
+| LLM-written posts | Not built. Content/Outreach are deterministic generators. No LLM dependency was added. |
+| Security hardening for public/multi-user deployment | Not built. This is single-operator local software (no auth, CORS open by default). Do not expose it to the internet as-is. |
+
+## Known residual risk
+
+- Frontend dependency `postcss` (nested under Next.js) has **2 moderate** advisories
+  (CSS-stringify XSS). Clearing them requires forcing a Next.js 16 major upgrade.
+  The **critical** Next.js RCE advisory **is** cleared (pinned to 15.5.19). For a
+  local single-operator app processing no untrusted CSS, the moderate issues are
+  accepted, not ignored.
