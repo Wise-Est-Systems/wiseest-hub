@@ -24,11 +24,20 @@ Every claim about this build, paired with its proof or its gap. Dated 2026-06-21
 |-------|----------------|-------------|
 | "Growth tracking is real" | Derived metrics (artifacts, opportunities) are counted from real rows. | Manual metrics (users, followers, downloads, mentions) are 0 until the operator enters real numbers — there is no connected external source. |
 
+## SOCIAL METRICS — code built, awaiting real credentials
+
+| Source | Status |
+|--------|--------|
+| GitHub stars | **LIVE.** Reads the real repo stargazer count (currently 0). |
+| YouTube subscribers | **Code built, 19/19 tests.** Activates when `HUB_YOUTUBE_API_KEY` + channel id/handle are set. Free Data API v3. Not yet wired to a live channel. |
+| Reddit followers | **Code built, 19/19 tests.** Uses free app-only OAuth (`HUB_REDDIT_CLIENT_ID/SECRET`) because Reddit now returns **403 to anonymous reads** (verified from this machine). Not yet wired to a live account. |
+
 ## UNPROVEN / NOT BUILT
 
 | Claim | Status |
 |-------|--------|
-| X / Twitter scouting | Not built. Requires a paid X API credential. Excluded by design rather than faked. |
+| X / Twitter (followers or posting) | Not built. Requires a paid X API credential (~$100/mo). Parked by operator decision until funded. Excluded rather than faked. |
+| Reddit *scouting* from this host | Anonymous `search.json` is also 403-blocked here, so live Reddit opportunities are currently 0. Routing the Scout through the same OAuth app (once credentials exist) would restore it. |
 | LLM-written posts | Not built. Content/Outreach are deterministic generators. No LLM dependency was added. |
 | Security hardening for public/multi-user deployment | Not built. This is single-operator local software (no auth, CORS open by default). Do not expose it to the internet as-is. |
 

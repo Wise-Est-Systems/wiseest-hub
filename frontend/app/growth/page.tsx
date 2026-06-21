@@ -14,6 +14,8 @@ const LABELS: Record<string, string> = {
   artifacts: "Artifacts Created",
   opportunities: "Opportunities",
   stars: "GitHub Stars",
+  reddit_followers: "Reddit Followers",
+  youtube_subscribers: "YouTube Subscribers",
 };
 
 export default function GrowthPage() {

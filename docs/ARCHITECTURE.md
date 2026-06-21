@@ -56,3 +56,9 @@ Deliberately small. Two services, one database, four agents.
 | `HUB_DATA_DIR` | `backend/data` | Where `hub.db` lives. |
 | `HUB_FRONTEND_ORIGIN` | `*` | CORS origin allow-list. |
 | `NEXT_PUBLIC_API_URL` | `http://localhost:8000` | Where the board finds the API. |
+| `HUB_GITHUB_REPO` | unset | `owner/name` — enables the real GitHub-stars metric. |
+| `HUB_REDDIT_USER` + `HUB_REDDIT_CLIENT_ID` + `HUB_REDDIT_CLIENT_SECRET` | unset | Enables real Reddit-followers metric via a free "script" OAuth app (anonymous reads are blocked by Reddit). |
+| `HUB_YOUTUBE_API_KEY` + (`HUB_YOUTUBE_CHANNEL_ID` or `HUB_YOUTUBE_HANDLE`) | unset | Enables real YouTube-subscribers metric via the free Data API v3. |
+
+All three social metrics are **derived** (snapshotted from the real platform each
+cycle) and read **0** for a new/empty account — never invented.

@@ -91,8 +91,17 @@ def test_proofgap_seeds_base_claims_and_mines(db):
 def test_metrics_noops_when_offline(db):
     # conftest sets HUB_SCOUT_OFFLINE=1, so no network and no snapshot is written.
     out = metrics.run_metrics(db)
-    assert out["stars"] is None
-    assert db.query(models.GrowthMetric).filter_by(metric="stars").count() == 0
+    assert out == {}
+    assert db.query(models.GrowthMetric).count() == 0
+
+
+def test_metric_parsers_read_real_shapes():
+    assert metrics.parse_github_stars({"stargazers_count": 7}) == 7
+    assert metrics.parse_reddit_followers({"data": {"subreddit": {"subscribers": 12}}}) == 12
+    assert metrics.parse_reddit_followers({"data": {}}) == 0
+    yt = {"items": [{"statistics": {"subscriberCount": "340"}}]}
+    assert metrics.parse_youtube_subscribers(yt) == 340
+    assert metrics.parse_youtube_subscribers({"items": []}) == 0
 
 
 def test_mine_claims_ignores_plain_text():
