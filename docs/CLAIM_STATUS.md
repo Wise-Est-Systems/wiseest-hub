@@ -15,6 +15,8 @@ Every claim about this build, paired with its proof or its gap. Dated 2026-06-21
 | Approval workflow is real | Tests cover create -> edit (stays pending) -> approve (leaves queue) and reject. Nothing auto-publishes or auto-sends. |
 | Content/Outreach respect thresholds | In the live run, 0 posts and 0 outreach were created because no opportunity cleared score >= 70 and no claim was PROVEN. Deterministic, not faked. |
 | The board works in a real browser | Operator-witnessed on 2026-06-21: ran the board against the live backend (78 real opportunities loaded), confirmed the clicks work. |
+| Code is published | Pushed public on 2026-06-21 to https://github.com/Wise-Est-Systems/wiseest-hub (master). |
+| GitHub stars is a real derived metric | `run_metrics` snapshots live stargazers per cycle; growth card reads **0** for the new repo — the real, current value. |
 
 ## PARTIALLY PROVEN
 
