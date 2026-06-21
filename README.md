@@ -76,6 +76,27 @@ See [`docs/CLAIM_STATUS.md`](docs/CLAIM_STATUS.md) for exactly what is proven an
 
 ---
 
+## Run it 24/7 and open it from your phone
+
+The board can run as an always-on background service on a Mac (auto-starts on boot,
+restarts itself if it crashes) and be reached privately from your phone over
+[Tailscale](https://tailscale.com) — no public hosting, no monthly cost.
+
+1. Install Tailscale on the Mac and the phone, signed into the same account.
+2. Build the frontend pointing at the Mac's Tailscale IP:
+   `echo "NEXT_PUBLIC_API_URL=http://<YOUR-TAILSCALE-IP>:8000" > frontend/.env.local && (cd frontend && npm run build)`
+3. Install two macOS LaunchAgents in `~/Library/LaunchAgents` — one running
+   `uvicorn app.main:app --host <YOUR-TAILSCALE-IP> --port 8000`, one running
+   `next start -H <YOUR-TAILSCALE-IP> -p 3000` — both with `RunAtLoad` and
+   `KeepAlive` true. Load with `launchctl bootstrap gui/$(id -u) <plist>`.
+4. On the phone (Tailscale connected), open `http://<YOUR-TAILSCALE-IP>:3000` in
+   Safari → **Share → Add to Home Screen**. It installs as an app icon named
+   "Wise.Est Hub" and opens full-screen.
+
+Binding to the Tailscale IP (not `0.0.0.0`) keeps the board private to your own
+devices — it is never exposed to public Wi-Fi or the internet. There is no login,
+so do **not** bind it to `0.0.0.0` or put it behind a public URL without adding auth.
+
 ## Tests
 
 ```bash
