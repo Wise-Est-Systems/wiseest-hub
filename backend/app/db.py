@@ -7,6 +7,24 @@ from datetime import datetime, timezone
 from sqlalchemy import create_engine
 from sqlalchemy.orm import DeclarativeBase, sessionmaker
 
+
+def _load_env_file() -> None:
+    """Load backend/.env.local (gitignored) into the environment if present.
+    Holds secrets like HUB_GITHUB_TOKEN so they never live in the repo or plists."""
+    path = os.path.join(os.path.dirname(os.path.dirname(__file__)), ".env.local")
+    if not os.path.exists(path):
+        return
+    with open(path) as fh:
+        for line in fh:
+            line = line.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            key, _, value = line.partition("=")
+            os.environ.setdefault(key.strip(), value.strip())
+
+
+_load_env_file()
+
 # DB lives next to the backend so it persists with the repo / volume.
 DATA_DIR = os.environ.get(
     "HUB_DATA_DIR", os.path.join(os.path.dirname(os.path.dirname(__file__)), "data")
